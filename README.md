@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./readme_banner.png" height="200" alt="Docker Navigator Banner">
+  <img src="./readme_banner.png" width="100%" height="200" alt="Docker Navigator Banner">
 </p>
 
 <h1 align="center">🐳 Docker Navigator</h1>
@@ -30,12 +30,12 @@ The project is live and accessible online.
 
 ## 🚀 Key Features
 
-*   **Interactive Architecture Mapping**: Clickable layout detailing Docker CLI, Host Daemons (`dockerd`, `containerd`, `runc`), namespaces, cgroups, and storage engines.
-*   **Complete Lifecycle Visualizer**: Vertical interactive steps showing states from `IMAGE` &rarr; `CREATED` &rarr; `RUNNING` &rarr; `PAUSED` &rarr; `STOPPED` &rarr; `REMOVED`.
-*   **Essential Commands Cheat Card**: Click-to-copy utility cards covering containers, images, volumes, network configurations, system pruning, and Docker Compose scaling.
-*   **Fully Responsive Web Design**: Customized stackable flows and swipe-scroll navigation interfaces optimized for mobile, tablet, and desktop viewports.
-*   **Clean Docker Setup**: Optimizations including custom `.gitignore`, `.dockerignore`, and an Alpine-based serving `Dockerfile`.
-*   **Automated CI/CD Pipeline**: Embedded GitHub Actions workflow to auto-build and publish production images straight to Docker Hub on code updates.
+* **Interactive Architecture Mapping**: Clickable layout detailing Docker CLI, Host Daemons (`dockerd`, `containerd`, `runc`), namespaces, cgroups, and storage engines.
+* **Complete Lifecycle Visualizer**: Vertical interactive steps showing states from `IMAGE` &rarr; `CREATED` &rarr; `RUNNING` &rarr; `PAUSED` &rarr; `STOPPED` &rarr; `REMOVED`.
+* **Essential Commands Cheat Card**: Click-to-copy utility cards covering containers, images, volumes, network configurations, system pruning, and Docker Compose scaling.
+* **Fully Responsive Web Design**: Customized stackable flows and swipe-scroll navigation interfaces optimized for mobile, tablet, and desktop viewports.
+* **Clean Docker Setup**: Optimizations including custom `.gitignore`, `.dockerignore`, and an Alpine-based serving `Dockerfile`.
+* **Automated CI/CD Pipeline**: Embedded GitHub Actions workflow to auto-build and publish production images straight to Docker Hub on code updates.
 
 ---
 
@@ -60,22 +60,29 @@ Docker-Navigator/
 ## 🐳 Docker Deployment
 
 ### Local Setup
+
 1. **Build the image**:
+
    ```bash
    docker build -t docker-navigator .
    ```
+
 2. **Run the container**:
+
    ```bash
    docker run -d -p 8080:80 --name navigator-app docker-navigator
    ```
+
 3. Visit [http://localhost:8080](http://localhost:8080) to explore the site!
 
 ---
 
 ## ⚙️ CI/CD Integration (GitHub Actions)
+
 The repository is configured with a GitHub Actions workflow (`docker.yaml`) that automates container image building and publishing.
 
 On every push to the `main` branch:
+
 1. The codebase is checked out.
 2. Credentials (`DOCKER_USERNAME` and `DOCKER_PASSWORD`) are pulled securely from GitHub Secrets.
 3. The image builds and pushes to your Docker Hub repository: `ajaygangwar945/docker-navigator:latest`.
@@ -83,8 +90,7 @@ On every push to the `main` branch:
 ---
 
 ## 🌟 Show Your Support
+
 If this reference guide helped you navigate Docker architecture and command lines more easily, feel free to give this repository a ⭐!
 
 Happy Containerizing! 🐳
-
-
