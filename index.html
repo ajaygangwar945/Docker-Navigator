@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docker Navigator</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230db7ed'%3E%3Cpath d='M13.98 11.08h2.12a.19.19 0 0 0 .19-.19V9.01a.19.19 0 0 0-.19-.19h-2.12a.18.18 0 0 0-.18.18v1.9c0 .1.08.18.18.18m-2.95-5.43h2.12a.19.19 0 0 0 .18-.19V3.57a.19.19 0 0 0-.18-.18h-2.12a.18.18 0 0 0-.19.18v1.9c0 .1.09.18.19.18m0 2.71h2.12a.19.19 0 0 0 .18-.18V6.29a.19.19 0 0 0-.18-.18h-2.12a.18.18 0 0 0-.19.18v1.89c0 .1.09.18.19.18m-2.93 0h2.12a.19.19 0 0 0 .18-.18V6.29a.18.18 0 0 0-.18-.18H8.1a.18.18 0 0 0-.18.18v1.89c0 .1.08.18.18.18m-2.96 0h2.11a.19.19 0 0 0 .19-.18V6.29a.18.18 0 0 0-.19-.18H5.14a.19.19 0 0 0-.19.18v1.89c0 .1.08.18.19.18m5.89 2.72h2.12a.19.19 0 0 0 .18-.19V9.01a.19.19 0 0 0-.18-.19h-2.12a.18.18 0 0 0-.19.18v1.9c0 .1.09.18.19.18m-2.93 0h2.12a.18.18 0 0 0 .18-.19V9.01a.18.18 0 0 0-.18-.19H8.1a.18.18 0 0 0-.18.18v1.9c0 .1.08.18.18.18m-2.96 0h2.11a.18.18 0 0 0 .19-.19V9.01a.18.18 0 0 0-.18-.19H5.14a.19.19 0 0 0-.19.19v1.88c0 .1.08.19.19.19m-2.92 0h2.12a.18.18 0 0 0 .18-.19V9.01a.18.18 0 0 0-.18-.19H2.22a.18.18 0 0 0-.19.18v1.9c0 .1.08.18.19.18m21.54-1.19c-.06-.05-.67-.51-1.95-.51-.34 0-.68.03-1.01.09a3.77 3.77 0 0 0-1.72-2.57l-.34-.2-.23.33a4.6 4.6 0 0 0-.6 1.43c-.24.97-.1 1.88.4 2.66a4.7 4.7 0 0 1-1.75.42H.76a.75.75 0 0 0-.76.75 11.38 11.38 0 0 0 .7 4.06 6.03 6.03 0 0 0 2.4 3.12c1.18.73 3.1 1.14 5.28 1.14.98 0 1.96-.08 2.93-.26a12.25 12.25 0 0 0 3.82-1.4 10.5 10.5 0 0 0 2.61-2.13c1.25-1.42 2-3 2.55-4.4h.23c1.37 0 2.21-.55 2.68-1 .3-.3.55-.66.7-1.06l.1-.28Z'/%3E%3C/svg%3E">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --whale: #0db7ed;
+      --whale-dark: #0891c7;
+      --whale-dim: #e6f7fd;
+      --ink: #0d1117;
+      --ink2: #161b22;
+      --ink3: #21262d;
+      --muted: #8b949e;
+      --border: rgba(255, 255, 255, 0.08);
+      --green: #3fb950;
+      --amber: #d29922;
+      --red: #f85149;
+      --purple: #a371f7;
+      --radius: 10px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ink);
+      color: #e6edf3;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(13, 183, 237, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13, 183, 237, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(13, 183, 237, 0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--whale);
+      color: var(--whale);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--whale);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(0.8);
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      position: relative;
+    }
+
+    .hero h1 span {
+      color: var(--whale);
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 1.5rem auto 2.5rem;
+      font-weight: 300;
+      position: relative;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--whale);
+      color: var(--ink);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--whale-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #e6edf3;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--whale);
+      color: var(--whale);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(6px);
+      }
+    }
+
+    .scroll-arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: rotate(45deg);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 17, 23, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--whale);
+      padding: 1rem 1.5rem 1rem 0;
+      border-right: 1px solid var(--border);
+      margin-right: 1rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 1rem 0.9rem;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      color: var(--whale);
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--whale);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 3rem;
+      font-size: 1.05rem;
+    }
+
+    /* ── ARCHITECTURE DIAGRAM ── */
+    .arch-diagram {
+      background: var(--ink2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      overflow-x: auto;
+    }
+
+    .arch-level {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .arch-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      width: 100%;
+      margin-bottom: 0.25rem;
+    }
+
+    .arch-box {
+      flex: 1;
+      min-width: 140px;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      border: 1px solid;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+
+    .arch-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .arch-box.client {
+      background: rgba(163, 113, 247, 0.08);
+      border-color: rgba(163, 113, 247, 0.35);
+    }
+
+    .arch-box.daemon {
+      background: rgba(13, 183, 237, 0.08);
+      border-color: rgba(13, 183, 237, 0.35);
+    }
+
+    .arch-box.runtime {
+      background: rgba(63, 185, 80, 0.08);
+      border-color: rgba(63, 185, 80, 0.35);
+    }
+
+    .arch-box.storage {
+      background: rgba(210, 153, 34, 0.08);
+      border-color: rgba(210, 153, 34, 0.35);
+    }
+
+    .arch-box.registry {
+      background: rgba(248, 81, 73, 0.08);
+      border-color: rgba(248, 81, 73, 0.35);
+    }
+
+    .arch-box-icon {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .arch-box-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .arch-box.client .arch-box-name {
+      color: var(--purple);
+    }
+
+    .arch-box.daemon .arch-box-name {
+      color: var(--whale);
+    }
+
+    .arch-box.runtime .arch-box-name {
+      color: var(--green);
+    }
+
+    .arch-box.storage .arch-box-name {
+      color: var(--amber);
+    }
+
+    .arch-box.registry .arch-box-name {
+      color: var(--red);
+    }
+
+    .arch-box-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .arch-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 1.4rem;
+      margin: 0.25rem 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ── FLOW CARDS ── */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .flow-card {
+      background: var(--ink2);
+      padding: 1.75rem 1.5rem;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .flow-card:hover {
+      background: var(--ink3);
+    }
+
+    .flow-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: rgba(13, 183, 237, 0.15);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .flow-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: #e6edf3;
+    }
+
+    .flow-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── COMMANDS ── */
+    .cmd-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .cmd-tab {
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .cmd-tab:hover {
+      border-color: var(--whale);
+      color: var(--whale);
+    }
+
+    .cmd-tab.active {
+      background: var(--whale);
+      color: var(--ink);
+      border-color: var(--whale);
+      font-weight: 600;
+    }
+
+    .cmd-panel {
+      display: none;
+    }
+
+    .cmd-panel.active {
+      display: block;
+    }
+
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 1rem;
+    }
+
+    .cmd-card {
+      background: var(--ink2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .cmd-card:hover {
+      border-color: rgba(13, 183, 237, 0.4);
+    }
+
+    .cmd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--ink3);
+    }
+
+    .cmd-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .cmd-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .cmd-dot:nth-child(1) {
+      background: #ff5f57;
+    }
+
+    .cmd-dot:nth-child(2) {
+      background: #febc2e;
+    }
+
+    .cmd-dot:nth-child(3) {
+      background: #28c840;
+    }
+
+    .cmd-copy {
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: transparent;
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.15s;
+    }
+
+    .cmd-copy:hover {
+      background: var(--ink);
+      color: var(--whale);
+      border-color: var(--whale);
+    }
+
+    .cmd-body {
+      padding: 1rem;
+    }
+
+    .cmd-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+
+    .tag-green {
+      background: rgba(63, 185, 80, 0.15);
+      color: var(--green);
+    }
+
+    .tag-blue {
+      background: rgba(13, 183, 237, 0.15);
+      color: var(--whale);
+    }
+
+    .tag-amber {
+      background: rgba(210, 153, 34, 0.15);
+      color: var(--amber);
+    }
+
+    .tag-red {
+      background: rgba(248, 81, 73, 0.15);
+      color: var(--red);
+    }
+
+    .tag-purple {
+      background: rgba(163, 113, 247, 0.15);
+      color: var(--purple);
+    }
+
+    .cmd-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #58a6ff;
+      background: var(--ink);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      word-break: break-all;
+      border: 1px solid var(--border);
+    }
+
+    .cmd-code .kw {
+      color: var(--whale);
+    }
+
+    .cmd-code .flag {
+      color: var(--amber);
+    }
+
+    .cmd-code .val {
+      color: var(--green);
+    }
+
+    .cmd-code .cm {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .cmd-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── CONCEPTS ── */
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 1rem;
+    }
+
+    .concept-card {
+      background: var(--ink2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .concept-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .concept-card:hover {
+      border-color: rgba(13, 183, 237, 0.3);
+    }
+
+    .concept-card:hover::before {
+      opacity: 1;
+    }
+
+    .c1::before {
+      background: var(--whale);
+    }
+
+    .c2::before {
+      background: var(--purple);
+    }
+
+    .c3::before {
+      background: var(--green);
+    }
+
+    .c4::before {
+      background: var(--amber);
+    }
+
+    .c5::before {
+      background: var(--red);
+    }
+
+    .c6::before {
+      background: #60a5fa;
+    }
+
+    .concept-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--ink3);
+    }
+
+    .concept-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .concept-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── DOCKERFILE SECTION ── */
+    .dockerfile-block {
+      background: var(--ink2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .df-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 1.5rem;
+      background: var(--ink3);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .df-filename {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    pre.dockerfile {
+      padding: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.83rem;
+      line-height: 1.8;
+      overflow-x: auto;
+    }
+
+    .df-instr {
+      color: var(--whale);
+      font-weight: 600;
+    }
+
+    .df-val {
+      color: #e6edf3;
+    }
+
+    .df-comment {
+      color: #3d444d;
+    }
+
+    .df-arg {
+      color: var(--green);
+    }
+
+    .df-str {
+      color: var(--amber);
+    }
+
+    /* ── LIFECYCLE ── */
+    .lifecycle {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      background: var(--ink2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .lc-step {
+      flex: 1;
+      min-width: 120px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .lc-step:last-child {
+      border-right: none;
+    }
+
+    .lc-step:hover {
+      background: var(--ink3);
+    }
+
+    .lc-emoji {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .lc-state {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .lc-cmd {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .lc-arrow {
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.9rem;
+      z-index: 2;
+    }
+
+    /* ── CHEATSHEET ── */
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    .cheat-table th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      background: var(--ink3);
+    }
+
+    .cheat-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      vertical-align: top;
+    }
+
+    .cheat-table tr:hover td {
+      background: var(--ink3);
+    }
+
+    .cheat-table td:first-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #58a6ff;
+      white-space: nowrap;
+    }
+
+    .cheat-table td:last-child {
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    footer span {
+      color: var(--whale);
+    }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--green);
+      color: var(--ink);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 999;
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--ink);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--ink3);
+      border-radius: 3px;
+    }
+
+    /* ── RESPONSIVE STYLES ── */
+    @media (max-width: 1024px) {
+      .section {
+        padding: 4rem 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        font-size: 0.95rem;
+      }
+
+      .hero {
+        padding: 6rem 1.5rem 4rem;
+        min-height: auto;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 8vw, 4rem);
+      }
+
+      .hero-sub {
+        font-size: 1rem;
+        margin: 1.25rem auto 2rem;
+      }
+
+      nav {
+        padding: 0 1rem;
+        scrollbar-width: none; /* Hide scrollbar for clean horizontal scroll on mobile */
+      }
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-logo {
+        padding: 0.75rem 1rem 0.75rem 0;
+        margin-right: 0.75rem;
+        font-size: 1rem;
+      }
+
+      nav a {
+        padding: 0.75rem 0.75rem;
+        font-size: 0.8rem;
+      }
+
+      .section {
+        padding: 3rem 1.25rem;
+      }
+
+      .section-title {
+        margin-bottom: 0.75rem;
+      }
+
+      .section-desc {
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+      }
+
+      /* Architecture Level Stacked Layout for mobile */
+      .arch-diagram {
+        padding: 1.25rem;
+      }
+
+      .arch-level {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .arch-box {
+        min-width: 100%;
+        padding: 0.85rem 1rem;
+      }
+
+      .arch-arrow {
+        font-size: 1.1rem;
+        margin: 0.5rem 0;
+      }
+
+      /* Lifecycle Stacking Layout */
+      .lifecycle {
+        flex-direction: column;
+        border-radius: 12px;
+      }
+
+      .lc-step {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 1.25rem;
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: 1rem;
+      }
+
+      .lc-step:last-child {
+        border-bottom: none;
+      }
+
+      .lc-emoji {
+        margin-bottom: 0;
+        font-size: 1.4rem;
+      }
+
+      .lc-state {
+        margin-bottom: 0;
+        font-size: 0.8rem;
+      }
+
+      .lc-cmd {
+        margin-left: auto;
+        font-size: 0.75rem;
+        background: rgba(0, 0, 0, 0.25);
+        padding: 2px 6px;
+        border-radius: 4px;
+        border: 1px solid rgba(255,255,255,0.05);
+      }
+
+      .lc-arrow {
+        display: none; /* Hide horizontal arrows on mobile/tablet */
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-ctas {
+        flex-direction: column;
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto;
+        gap: 0.75rem;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+        padding: 10px 20px;
+      }
+
+      .cmd-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .concepts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      pre.dockerfile {
+        font-size: 0.75rem;
+        padding: 1rem;
+      }
+
+      .cheat-table {
+        min-width: 550px;
+      }
+
+      .cheat-table th, .cheat-table td {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Container Platform Reference
+    </div>
+
+    <h1>Docker<br>Navigator<span>.</span></h1>
+
+    <p class="hero-sub">
+      A complete visual guide to Docker's architecture, core concepts, Dockerfile syntax, and essential commands.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#architecture" class="btn btn-primary">Explore Architecture</a>
+      <a href="#commands" class="btn btn-ghost">Command Reference</a>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">🐳 Docker Navigator</div>
+    <a href="#architecture">Architecture</a>
+    <a href="#concepts">Concepts</a>
+    <a href="#lifecycle">Lifecycle</a>
+    <a href="#dockerfile">Dockerfile</a>
+    <a href="#commands">Commands</a>
+    <a href="#cheatsheet">Cheatsheet</a>
+  </nav>
+
+  <!-- ARCHITECTURE -->
+  <section class="section" id="architecture">
+    <p class="section-label">// Section 01</p>
+    <h2 class="section-title">Docker Architecture</h2>
+    <p class="section-desc">
+      Docker uses a client–server architecture. The Docker client talks to the Docker daemon, which builds, runs, and
+      distributes containers via REST APIs.
+    </p>
+
+    <div class="arch-diagram">
+
+      <div class="arch-label">👤 Client Layer</div>
+      <div class="arch-level">
+        <div class="arch-box client">
+          <div class="arch-box-icon">💻</div>
+          <div class="arch-box-name">Docker CLI</div>
+          <div class="arch-box-desc">docker run, build, pull commands entered by the user</div>
+        </div>
+        <div class="arch-box client">
+          <div class="arch-box-icon">🖥️</div>
+          <div class="arch-box-name">Docker Desktop</div>
+          <div class="arch-box-desc">GUI application for Mac/Windows wrapping the CLI</div>
+        </div>
+        <div class="arch-box client">
+          <div class="arch-box-icon">🔗</div>
+          <div class="arch-box-name">REST API</div>
+          <div class="arch-box-desc">HTTP API used by clients to communicate with daemon</div>
+        </div>
+      </div>
+
+      <div class="arch-arrow">⬇ REST API / Unix Socket</div>
+
+      <div class="arch-label">⚙️ Docker Host (Daemon)</div>
+      <div class="arch-level">
+        <div class="arch-box daemon">
+          <div class="arch-box-icon">🛡️</div>
+          <div class="arch-box-name">dockerd</div>
+          <div class="arch-box-desc">Main daemon process. Manages all Docker objects</div>
+        </div>
+        <div class="arch-box daemon">
+          <div class="arch-box-icon">📦</div>
+          <div class="arch-box-name">containerd</div>
+          <div class="arch-box-desc">Industry-standard container runtime managing lifecycle</div>
+        </div>
+        <div class="arch-box daemon">
+          <div class="arch-box-icon">🏃</div>
+          <div class="arch-box-name">runc</div>
+          <div class="arch-box-desc">OCI-compliant runtime spawning actual Linux containers</div>
+        </div>
+      </div>
+
+      <div class="arch-arrow">⬇ Kernel namespaces + cgroups</div>
+
+      <div class="arch-label">🖥️ Linux Kernel</div>
+      <div class="arch-level">
+        <div class="arch-box runtime">
+          <div class="arch-box-icon">📁</div>
+          <div class="arch-box-name">Namespaces</div>
+          <div class="arch-box-desc">PID, NET, IPC, MNT, UTS — process isolation</div>
+        </div>
+        <div class="arch-box runtime">
+          <div class="arch-box-icon">📊</div>
+          <div class="arch-box-name">cgroups</div>
+          <div class="arch-box-desc">CPU, Memory, I/O resource limiting per container</div>
+        </div>
+        <div class="arch-box storage">
+          <div class="arch-box-icon">🗄️</div>
+          <div class="arch-box-name">Union FS</div>
+          <div class="arch-box-desc">OverlayFS layered filesystem for images</div>
+        </div>
+        <div class="arch-box registry">
+          <div class="arch-box-icon">🌐</div>
+          <div class="arch-box-name">Registry</div>
+          <div class="arch-box-desc">Docker Hub / private registry stores images</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="flow-grid">
+      <div class="flow-card">
+        <div class="flow-num">01</div>
+        <div class="flow-title">User Issues Command</div>
+        <div class="flow-desc">You run <code style="font-family:monospace;color:var(--whale)">docker run nginx</code> in
+          the terminal. The CLI sends an API request to the daemon.</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-num">02</div>
+        <div class="flow-title">Daemon Checks Image</div>
+        <div class="flow-desc">dockerd checks if the nginx image exists locally. If not, it pulls layers from Docker
+          Hub.</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-num">03</div>
+        <div class="flow-title">containerd Creates</div>
+        <div class="flow-desc">containerd prepares the container filesystem using OverlayFS, applying image layers.
+        </div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-num">04</div>
+        <div class="flow-title">runc Spawns Process</div>
+        <div class="flow-desc">runc configures kernel namespaces and cgroups, then spawns the container process.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPTS -->
+  <section class="section" id="concepts"
+    style="background: linear-gradient(180deg, transparent, rgba(13,183,237,0.03), transparent); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <p class="section-label">// Section 02</p>
+    <h2 class="section-title">Core Concepts</h2>
+    <p class="section-desc">Understand the fundamental building blocks of the Docker ecosystem.</p>
+
+    <div class="concepts-grid">
+      <div class="concept-card c1">
+        <div class="concept-icon">🖼️</div>
+        <div class="concept-name">Image</div>
+        <div class="concept-desc">A read-only, layered template built from a Dockerfile. Each instruction creates a new
+          layer. Images are immutable snapshots shared via registries.</div>
+      </div>
+      <div class="concept-card c2">
+        <div class="concept-icon">📦</div>
+        <div class="concept-name">Container</div>
+        <div class="concept-desc">A runnable instance of an image. Adds a writable layer on top. Isolated via namespaces
+          and resource-limited via cgroups. Ephemeral by nature.</div>
+      </div>
+      <div class="concept-card c3">
+        <div class="concept-icon">📜</div>
+        <div class="concept-name">Dockerfile</div>
+        <div class="concept-desc">A text file with instructions to build an image. FROM, RUN, COPY, CMD, EXPOSE — each
+          line is a layer. Reproducible and version-controlled.</div>
+      </div>
+      <div class="concept-card c4">
+        <div class="concept-icon">🌐</div>
+        <div class="concept-name">Registry</div>
+        <div class="concept-desc">A storage and distribution system for Docker images. Docker Hub is the default public
+          registry. Run a private one with registry:2.</div>
+      </div>
+      <div class="concept-card c5">
+        <div class="concept-icon">💾</div>
+        <div class="concept-name">Volume</div>
+        <div class="concept-desc">Persistent storage managed by Docker. Survives container restarts and deletion.
+          Preferred for database data, uploads, and shared state.</div>
+      </div>
+      <div class="concept-card c6">
+        <div class="concept-icon">🔌</div>
+        <div class="concept-name">Network</div>
+        <div class="concept-desc">Docker creates virtual networks for container communication. bridge (default), host,
+          overlay, macvlan — each with unique isolation properties.</div>
+      </div>
+      <div class="concept-card c1" style="border-color: rgba(13,183,237,0.2)">
+        <div class="concept-icon">🎛️</div>
+        <div class="concept-name">Docker Compose</div>
+        <div class="concept-desc">Define and run multi-container apps with a YAML file. One command — docker compose up
+          — starts your entire application stack.</div>
+      </div>
+      <div class="concept-card c2">
+        <div class="concept-icon">⚖️</div>
+        <div class="concept-name">Docker Swarm</div>
+        <div class="concept-desc">Native clustering for Docker. Turns a pool of Docker hosts into a single virtual host.
+          Provides orchestration, scaling, and load balancing.</div>
+      </div>
+      <div class="concept-card c3">
+        <div class="concept-icon">🗂️</div>
+        <div class="concept-name">Layer Cache</div>
+        <div class="concept-desc">Docker reuses unchanged image layers from cache. Order your Dockerfile carefully — put
+          rarely-changing steps first to maximize cache hits.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIFECYCLE -->
+  <section class="section" id="lifecycle">
+    <p class="section-label">// Section 03</p>
+    <h2 class="section-title">Container Lifecycle</h2>
+    <p class="section-desc">Every container moves through distinct states. Understanding this flow helps you manage
+      resources and debug issues.</p>
+
+    <div class="lifecycle">
+      <div class="lc-step">
+        <div class="lc-emoji">📥</div>
+        <div class="lc-state" style="color:var(--muted)">IMAGE</div>
+        <div class="lc-cmd">docker pull</div>
+      </div>
+      <div class="lc-step">
+        <div class="lc-emoji">🟡</div>
+        <div class="lc-state" style="color:var(--amber)">CREATED</div>
+        <div class="lc-cmd">docker create</div>
+      </div>
+      <div class="lc-step">
+        <div class="lc-emoji">🟢</div>
+        <div class="lc-state" style="color:var(--green)">RUNNING</div>
+        <div class="lc-cmd">docker start / run</div>
+      </div>
+      <div class="lc-step">
+        <div class="lc-emoji">⏸️</div>
+        <div class="lc-state" style="color:var(--whale)">PAUSED</div>
+        <div class="lc-cmd">docker pause</div>
+      </div>
+      <div class="lc-step">
+        <div class="lc-emoji">🔴</div>
+        <div class="lc-state" style="color:var(--red)">STOPPED</div>
+        <div class="lc-cmd">docker stop</div>
+      </div>
+      <div class="lc-step">
+        <div class="lc-emoji">🗑️</div>
+        <div class="lc-state" style="color:var(--muted)">REMOVED</div>
+        <div class="lc-cmd">docker rm</div>
+      </div>
+    </div>
+
+    <br>
+    <div
+      style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:0.75rem; margin-top:1rem;">
+      <div style="background:var(--ink2); border:1px solid var(--border); border-radius:10px; padding:1rem 1.25rem;">
+        <div style="color:var(--amber); font-size:0.75rem; font-family:monospace; margin-bottom:0.35rem;">CREATED</div>
+        <div style="font-size:0.83rem; color:var(--muted)">Container exists but no process has started yet. Resources
+          are allocated.</div>
+      </div>
+      <div style="background:var(--ink2); border:1px solid var(--border); border-radius:10px; padding:1rem 1.25rem;">
+        <div style="color:var(--green); font-size:0.75rem; font-family:monospace; margin-bottom:0.35rem;">RUNNING</div>
+        <div style="font-size:0.83rem; color:var(--muted)">Process is active and consuming CPU/memory. Your app is live.
+        </div>
+      </div>
+      <div style="background:var(--ink2); border:1px solid var(--border); border-radius:10px; padding:1rem 1.25rem;">
+        <div style="color:var(--whale); font-size:0.75rem; font-family:monospace; margin-bottom:0.35rem;">PAUSED</div>
+        <div style="font-size:0.83rem; color:var(--muted)">All processes are frozen via cgroup freezer. Memory is
+          retained.</div>
+      </div>
+      <div style="background:var(--ink2); border:1px solid var(--border); border-radius:10px; padding:1rem 1.25rem;">
+        <div style="color:var(--red); font-size:0.75rem; font-family:monospace; margin-bottom:0.35rem;">EXITED</div>
+        <div style="font-size:0.83rem; color:var(--muted)">Process ended. Container still exists with exit code. Inspect
+          then remove.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCKERFILE -->
+  <section class="section" id="dockerfile" style="border-top: 1px solid var(--border);">
+    <p class="section-label">// Section 04</p>
+    <h2 class="section-title">Dockerfile Reference</h2>
+    <p class="section-desc">A Dockerfile defines how your image is built. Each instruction adds a layer. Order matters
+      for cache efficiency.</p>
+
+    <div class="dockerfile-block">
+      <div class="df-header">
+        <div class="cmd-dots">
+          <div class="cmd-dot"></div>
+          <div class="cmd-dot"></div>
+          <div class="cmd-dot"></div>
+        </div>
+        <div class="df-filename">Dockerfile</div>
+      </div>
+      <pre
+        class="dockerfile"><span class="df-comment"># ── Stage 1: Build ───────────────────────────────────</span>
+<span class="df-instr">FROM</span> <span class="df-arg">node:20-alpine</span> <span class="df-instr">AS</span> <span class="df-arg">builder</span>
+
+<span class="df-comment"># Set working directory inside container</span>
+<span class="df-instr">WORKDIR</span> <span class="df-val">/app</span>
+
+<span class="df-comment"># Copy dependency manifests first (cache optimization)</span>
+<span class="df-instr">COPY</span> <span class="df-val">package*.json ./</span>
+<span class="df-instr">RUN</span> <span class="df-val">npm ci --only=production</span>
+
+<span class="df-comment"># Copy rest of the source</span>
+<span class="df-instr">COPY</span> <span class="df-val">. .</span>
+<span class="df-instr">RUN</span> <span class="df-val">npm run build</span>
+
+<span class="df-comment"># ── Stage 2: Production ──────────────────────────────</span>
+<span class="df-instr">FROM</span> <span class="df-arg">node:20-alpine</span>
+
+<span class="df-comment"># Metadata labels</span>
+<span class="df-instr">LABEL</span> <span class="df-val">maintainer=</span><span class="df-str">"you@example.com"</span>
+<span class="df-instr">LABEL</span> <span class="df-val">version=</span><span class="df-str">"1.0"</span>
+
+<span class="df-instr">WORKDIR</span> <span class="df-val">/app</span>
+
+<span class="df-comment"># Only copy built output from stage 1</span>
+<span class="df-instr">COPY</span> <span class="df-val">--from=builder /app/dist ./dist</span>
+<span class="df-instr">COPY</span> <span class="df-val">--from=builder /app/node_modules ./node_modules</span>
+
+<span class="df-comment"># Create non-root user for security</span>
+<span class="df-instr">RUN</span> <span class="df-val">addgroup -S appgroup && adduser -S appuser -G appgroup</span>
+<span class="df-instr">USER</span> <span class="df-val">appuser</span>
+
+<span class="df-comment"># Declare which port the app listens on</span>
+<span class="df-instr">EXPOSE</span> <span class="df-val">3000</span>
+
+<span class="df-comment"># Health check</span>
+<span class="df-instr">HEALTHCHECK</span> <span class="df-val">--interval=30s --timeout=5s \</span>
+  <span class="df-val">CMD wget -qO- http://localhost:3000/health || exit 1</span>
+
+<span class="df-comment"># Default entrypoint</span>
+<span class="df-instr">ENTRYPOINT</span> <span class="df-val">[</span><span class="df-str">"node"</span><span class="df-val">,</span> <span class="df-str">"dist/server.js"</span><span class="df-val">]</span>
+<span class="df-instr">CMD</span> <span class="df-val">[</span><span class="df-str">"--port=3000"</span><span class="df-val">]</span></pre>
+    </div>
+
+    <br>
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap:0.75rem;">
+      <div style="background:var(--ink2); border:1px solid var(--border); border-radius:10px; padding:1rem;">
+        <code style="color:var(--whale); font-family:monospace; font-size:0.85rem;">FROM</code>
+        <p style="font-size:0.82rem; color:var(--muted); margin-top:0.4rem;">Base image to build from. Must be first
+          instruction.</p>
+      </div>
+      <div style="background:var(--ink2); border:1px solid var(--border); border-radius:10px; padding:1rem;">
+        <code style="color:var(--whale); font-family:monospace; font-size:0.85rem;">RUN</code>
+        <p style="font-size:0.82rem; color:var(--muted); margin-top:0.4rem;">Execute commands during build. Each RUN =
+          new layer.</p>
+      </div>
+      <div style="background:var(--ink2); border:1px solid var(--border); border-radius:10px; padding:1rem;">
+        <code style="color:var(--whale); font-family:monospace; font-size:0.85rem;">COPY / ADD</code>
+        <p style="font-size:0.82rem; color:var(--muted); margin-top:0.4rem;">Copy files into the image. ADD also
+          extracts archives.</p>
+      </div>
+      <div style="background:var(--ink2); border:1px solid var(--border); border-radius:10px; padding:1rem;">
+        <code style="color:var(--whale); font-family:monospace; font-size:0.85rem;">ENV / ARG</code>
+        <p style="font-size:0.82rem; color:var(--muted); margin-top:0.4rem;">ENV persists at runtime. ARG is build-time
+          only.</p>
+      </div>
+      <div style="background:var(--ink2); border:1px solid var(--border); border-radius:10px; padding:1rem;">
+        <code style="color:var(--whale); font-family:monospace; font-size:0.85rem;">ENTRYPOINT</code>
+        <p style="font-size:0.82rem; color:var(--muted); margin-top:0.4rem;">Fixed executable. CMD provides default
+          arguments to it.</p>
+      </div>
+      <div style="background:var(--ink2); border:1px solid var(--border); border-radius:10px; padding:1rem;">
+        <code style="color:var(--whale); font-family:monospace; font-size:0.85rem;">VOLUME</code>
+        <p style="font-size:0.82rem; color:var(--muted); margin-top:0.4rem;">Declare mount points for external
+          persistent storage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMANDS -->
+  <section class="section" id="commands">
+    <p class="section-label">// Section 05</p>
+    <h2 class="section-title">Essential Commands</h2>
+    <p class="section-desc">Click any command card to copy. Hover to reveal details.</p>
+
+    <div class="cmd-tabs">
+      <button class="cmd-tab active" onclick="switchTab('containers')">Containers</button>
+      <button class="cmd-tab" onclick="switchTab('images')">Images</button>
+      <button class="cmd-tab" onclick="switchTab('networks')">Networks</button>
+      <button class="cmd-tab" onclick="switchTab('volumes')">Volumes</button>
+      <button class="cmd-tab" onclick="switchTab('compose')">Compose</button>
+      <button class="cmd-tab" onclick="switchTab('system')">System</button>
+    </div>
+
+    <!-- CONTAINERS -->
+    <div class="cmd-panel active" id="tab-containers">
+      <div class="cmd-grid">
+
+        <div class="cmd-card" onclick="copyCmd('docker run -d -p 8080:80 --name myapp nginx')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-green">RUN</span>
+            <div class="cmd-code"><span class="kw">docker run</span> <span class="flag">-d -p</span> <span
+                class="val">8080:80</span> <span class="flag">--name</span> <span class="val">myapp nginx</span></div>
+            <div class="cmd-desc">Run container detached (-d), map host port 8080 → container 80, name it "myapp"</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker run -it --rm ubuntu bash')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-blue">INTERACTIVE</span>
+            <div class="cmd-code"><span class="kw">docker run</span> <span class="flag">-it --rm</span> <span
+                class="val">ubuntu bash</span></div>
+            <div class="cmd-desc">Start interactive terminal session. --rm removes container when you exit</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker ps -a')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-blue">LIST</span>
+            <div class="cmd-code"><span class="kw">docker ps</span> <span class="flag">-a</span></div>
+            <div class="cmd-desc">List all containers including stopped ones. Without -a shows only running containers
+            </div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker exec -it myapp /bin/sh')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-amber">EXEC</span>
+            <div class="cmd-code"><span class="kw">docker exec</span> <span class="flag">-it</span> <span
+                class="val">myapp /bin/sh</span></div>
+            <div class="cmd-desc">Open a shell inside a running container. Great for debugging</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker logs -f --tail 100 myapp')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-blue">LOGS</span>
+            <div class="cmd-code"><span class="kw">docker logs</span> <span class="flag">-f --tail</span> <span
+                class="val">100 myapp</span></div>
+            <div class="cmd-desc">Follow (-f) container logs, showing the last 100 lines. Like tail -f</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker stop myapp && docker rm myapp')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-red">REMOVE</span>
+            <div class="cmd-code"><span class="kw">docker stop</span> <span class="val">myapp</span> && <span
+                class="kw">docker rm</span> <span class="val">myapp</span></div>
+            <div class="cmd-desc">Gracefully stop then delete a container. SIGTERM → SIGKILL after 10s</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker stats --no-stream')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-purple">MONITOR</span>
+            <div class="cmd-code"><span class="kw">docker stats</span> <span class="flag">--no-stream</span></div>
+            <div class="cmd-desc">Snapshot of CPU, memory, network I/O for all running containers</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker inspect myapp')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-blue">INSPECT</span>
+            <div class="cmd-code"><span class="kw">docker inspect</span> <span class="val">myapp</span></div>
+            <div class="cmd-desc">Full JSON metadata: IP, mounts, env vars, network config and more</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- IMAGES -->
+    <div class="cmd-panel" id="tab-images">
+      <div class="cmd-grid">
+
+        <div class="cmd-card" onclick="copyCmd('docker build -t myapp:1.0 .')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-green">BUILD</span>
+            <div class="cmd-code"><span class="kw">docker build</span> <span class="flag">-t</span> <span
+                class="val">myapp:1.0 .</span></div>
+            <div class="cmd-desc">Build image from Dockerfile in current directory, tag it as myapp:1.0</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker pull nginx:alpine')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-blue">PULL</span>
+            <div class="cmd-code"><span class="kw">docker pull</span> <span class="val">nginx:alpine</span></div>
+            <div class="cmd-desc">Download image from registry. Use :tag to specify version</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker push username/myapp:1.0')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-amber">PUSH</span>
+            <div class="cmd-code"><span class="kw">docker push</span> <span class="val">username/myapp:1.0</span></div>
+            <div class="cmd-desc">Upload local image to Docker Hub or private registry</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker images -a')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-blue">LIST</span>
+            <div class="cmd-code"><span class="kw">docker images</span> <span class="flag">-a</span></div>
+            <div class="cmd-desc">List all local images including intermediate layers</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker tag myapp:1.0 username/myapp:latest')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-purple">TAG</span>
+            <div class="cmd-code"><span class="kw">docker tag</span> <span class="val">myapp:1.0
+                username/myapp:latest</span></div>
+            <div class="cmd-desc">Create an alias tag for an existing image. Needed before pushing</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker rmi myapp:1.0')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-red">REMOVE</span>
+            <div class="cmd-code"><span class="kw">docker rmi</span> <span class="val">myapp:1.0</span></div>
+            <div class="cmd-desc">Delete a local image. Fails if containers are using it</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker history myapp:1.0')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-blue">HISTORY</span>
+            <div class="cmd-code"><span class="kw">docker history</span> <span class="val">myapp:1.0</span></div>
+            <div class="cmd-desc">Show all layers and their sizes. Useful for optimizing image size</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker save myapp:1.0 | gzip > myapp.tar.gz')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-amber">EXPORT</span>
+            <div class="cmd-code"><span class="kw">docker save</span> <span class="val">myapp:1.0</span> | gzip > <span
+                class="val">myapp.tar.gz</span></div>
+            <div class="cmd-desc">Export image to a compressed tarball. Transfer without a registry</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- NETWORKS -->
+    <div class="cmd-panel" id="tab-networks">
+      <div class="cmd-grid">
+
+        <div class="cmd-card" onclick="copyCmd('docker network create mynet')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-green">CREATE</span>
+            <div class="cmd-code"><span class="kw">docker network create</span> <span class="val">mynet</span></div>
+            <div class="cmd-desc">Create a user-defined bridge network for container communication</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker network ls')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-blue">LIST</span>
+            <div class="cmd-code"><span class="kw">docker network ls</span></div>
+            <div class="cmd-desc">List all networks: bridge, host, none, and custom ones</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker network connect mynet mycontainer')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-amber">CONNECT</span>
+            <div class="cmd-code"><span class="kw">docker network connect</span> <span class="val">mynet
+                mycontainer</span></div>
+            <div class="cmd-desc">Attach a running container to an existing network</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker network inspect mynet')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-blue">INSPECT</span>
+            <div class="cmd-code"><span class="kw">docker network inspect</span> <span class="val">mynet</span></div>
+            <div class="cmd-desc">Detailed info: subnet, gateway, connected containers</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- VOLUMES -->
+    <div class="cmd-panel" id="tab-volumes">
+      <div class="cmd-grid">
+
+        <div class="cmd-card" onclick="copyCmd('docker volume create mydata')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-green">CREATE</span>
+            <div class="cmd-code"><span class="kw">docker volume create</span> <span class="val">mydata</span></div>
+            <div class="cmd-desc">Create a named volume managed by Docker</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker run -v mydata:/var/lib/mysql mysql')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-amber">MOUNT</span>
+            <div class="cmd-code"><span class="kw">docker run</span> <span class="flag">-v</span> <span
+                class="val">mydata:/var/lib/mysql mysql</span></div>
+            <div class="cmd-desc">Mount a named volume into a container at a specific path</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker run -v $(pwd)/data:/app/data myapp')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-purple">BIND MOUNT</span>
+            <div class="cmd-code"><span class="kw">docker run</span> <span class="flag">-v</span> <span
+                class="val">$(pwd)/data:/app/data myapp</span></div>
+            <div class="cmd-desc">Bind-mount a host directory. Great for development</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker volume ls && docker volume prune')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-red">PRUNE</span>
+            <div class="cmd-code"><span class="kw">docker volume ls</span> && <span class="kw">docker volume
+                prune</span></div>
+            <div class="cmd-desc">List then remove all dangling (unused) volumes</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- COMPOSE -->
+    <div class="cmd-panel" id="tab-compose">
+      <div class="cmd-grid">
+
+        <div class="cmd-card" onclick="copyCmd('docker compose up -d')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-green">START</span>
+            <div class="cmd-code"><span class="kw">docker compose up</span> <span class="flag">-d</span></div>
+            <div class="cmd-desc">Build and start all services defined in docker-compose.yml in background</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker compose down -v')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-red">STOP</span>
+            <div class="cmd-code"><span class="kw">docker compose down</span> <span class="flag">-v</span></div>
+            <div class="cmd-desc">Stop and remove containers, networks. -v also removes volumes</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker compose logs -f web')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-blue">LOGS</span>
+            <div class="cmd-code"><span class="kw">docker compose logs</span> <span class="flag">-f</span> <span
+                class="val">web</span></div>
+            <div class="cmd-desc">Stream logs from a specific service. Omit service name for all</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker compose scale web=3')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-purple">SCALE</span>
+            <div class="cmd-code"><span class="kw">docker compose scale</span> <span class="val">web=3</span></div>
+            <div class="cmd-desc">Run 3 instances of the web service for load balancing</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SYSTEM -->
+    <div class="cmd-panel" id="tab-system">
+      <div class="cmd-grid">
+
+        <div class="cmd-card" onclick="copyCmd('docker system prune -af --volumes')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-red">PRUNE ALL</span>
+            <div class="cmd-code"><span class="kw">docker system prune</span> <span class="flag">-af --volumes</span>
+            </div>
+            <div class="cmd-desc">⚠️ Nuclear option. Remove all stopped containers, images, volumes, networks</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker system df')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-blue">DISK USAGE</span>
+            <div class="cmd-code"><span class="kw">docker system df</span></div>
+            <div class="cmd-desc">Show disk usage breakdown: images, containers, volumes, build cache</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker info')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-blue">INFO</span>
+            <div class="cmd-code"><span class="kw">docker info</span></div>
+            <div class="cmd-desc">System-wide info: OS, runtime, resources, daemon config</div>
+          </div>
+        </div>
+
+        <div class="cmd-card" onclick="copyCmd('docker events --filter event=start')">
+          <div class="cmd-header">
+            <div class="cmd-dots">
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+              <div class="cmd-dot"></div>
+            </div><button class="cmd-copy">copy</button>
+          </div>
+          <div class="cmd-body">
+            <span class="cmd-tag tag-purple">EVENTS</span>
+            <div class="cmd-code"><span class="kw">docker events</span> <span class="flag">--filter</span> <span
+                class="val">event=start</span></div>
+            <div class="cmd-desc">Stream real-time events from the Docker daemon</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CHEATSHEET -->
+  <section class="section" id="cheatsheet" style="border-top: 1px solid var(--border);">
+    <p class="section-label">// Section 06</p>
+    <h2 class="section-title">Quick Reference Cheatsheet</h2>
+    <p class="section-desc">The most-used flags and shortcuts at a glance.</p>
+
+    <div
+      style="background: var(--ink2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; overflow-x: auto;">
+      <table class="cheat-table">
+        <thead>
+          <tr>
+            <th>Flag / Command</th>
+            <th>Meaning</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>-d</td>
+            <td style="color:#e6edf3;">Detached mode (background)</td>
+            <td style="color:var(--muted)">docker run -d nginx</td>
+          </tr>
+          <tr>
+            <td>-i</td>
+            <td style="color:#e6edf3;">Interactive (keep STDIN open)</td>
+            <td style="color:var(--muted)">docker run -i ubuntu</td>
+          </tr>
+          <tr>
+            <td>-t</td>
+            <td style="color:#e6edf3;">Allocate pseudo-TTY</td>
+            <td style="color:var(--muted)">docker run -it ubuntu bash</td>
+          </tr>
+          <tr>
+            <td>-p host:cont</td>
+            <td style="color:#e6edf3;">Publish port mapping</td>
+            <td style="color:var(--muted)">-p 3000:3000</td>
+          </tr>
+          <tr>
+            <td>-e KEY=VAL</td>
+            <td style="color:#e6edf3;">Set environment variable</td>
+            <td style="color:var(--muted)">-e NODE_ENV=production</td>
+          </tr>
+          <tr>
+            <td>-v src:dst</td>
+            <td style="color:#e6edf3;">Bind mount or volume</td>
+            <td style="color:var(--muted)">-v /data:/app/data</td>
+          </tr>
+          <tr>
+            <td>--name</td>
+            <td style="color:#e6edf3;">Assign container name</td>
+            <td style="color:var(--muted)">--name myapp</td>
+          </tr>
+          <tr>
+            <td>--network</td>
+            <td style="color:#e6edf3;">Connect to a network</td>
+            <td style="color:var(--muted)">--network mynet</td>
+          </tr>
+          <tr>
+            <td>--rm</td>
+            <td style="color:#e6edf3;">Auto-remove on exit</td>
+            <td style="color:var(--muted)">docker run --rm alpine sh</td>
+          </tr>
+          <tr>
+            <td>--restart</td>
+            <td style="color:#e6edf3;">Restart policy</td>
+            <td style="color:var(--muted)">--restart unless-stopped</td>
+          </tr>
+          <tr>
+            <td>--memory</td>
+            <td style="color:#e6edf3;">Memory limit</td>
+            <td style="color:var(--muted)">--memory 512m</td>
+          </tr>
+          <tr>
+            <td>--cpus</td>
+            <td style="color:#e6edf3;">CPU limit</td>
+            <td style="color:var(--muted)">--cpus="1.5"</td>
+          </tr>
+          <tr>
+            <td>--no-cache</td>
+            <td style="color:#e6edf3;">Bypass build cache</td>
+            <td style="color:var(--muted)">docker build --no-cache .</td>
+          </tr>
+          <tr>
+            <td>-f Dockerfile</td>
+            <td style="color:#e6edf3;">Specify Dockerfile path</td>
+            <td style="color:var(--muted)">docker build -f ./prod/Dockerfile .</td>
+          </tr>
+          <tr>
+            <td>--platform</td>
+            <td style="color:#e6edf3;">Build for arch</td>
+            <td style="color:var(--muted)">--platform linux/amd64</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    Built with ❤️ using HTML, CSS & JS &nbsp;·&nbsp; <span>Docker Navigator</span> Architecture Reference &nbsp;·&nbsp;
+    2026
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast">✓ Copied to clipboard</div>
+
+  <script>
+    function switchTab(name) {
+      document.querySelectorAll('.cmd-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.cmd-panel').forEach(p => p.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('tab-' + name).classList.add('active');
+    }
+
+    function copyCmd(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+      });
+    }
+
+    // Animate elements on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.concept-card, .cmd-card, .flow-card, .arch-box').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+
+</html>
