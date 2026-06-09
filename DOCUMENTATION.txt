@@ -1,0 +1,119 @@
+========================================================================
+                     DOCKER NAVIGATOR - DOCUMENTATION
+========================================================================
+
+Project Name: Docker Navigator
+Author: Ajay Gangwar
+Description: A premium, fully responsive interactive reference page for Docker 
+             Architecture, Core Concepts, Dockerfile Syntax, and Commands.
+Source Code: https://github.com/ajaygangwar945/Docker-Navigator.git
+Web Server: Nginx (Alpine-based)
+CI/CD Pipeline: GitHub Actions
+
+This document details the step-by-step process of how this project was designed, 
+developed, optimized, and prepared for production deployment.
+
+------------------------------------------------------------------------
+STEP 1: ANALYSIS & INITIAL BRANDING
+------------------------------------------------------------------------
+We began with an single-page application (`index.html`) containing an 
+interactive reference guide for Docker.
+
+1. BRANDING:
+   We rebranded the project as "Docker Navigator". 
+   - Updated the HTML `<title>` tag.
+   - Redesigned the Hero landing heading: "Docker Navigator."
+   - Updated the navigation brand logo text: "🐳 Docker Navigator".
+   - Changed the footer text to attribute "Docker Navigator".
+
+2. FAVICON:
+   To make the site look premium, we embedded the official Docker logo SVG 
+   directly inside the `<head>` using an inline Data URI. This eliminates 
+   latency and avoids missing asset links:
+   
+   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg ...">
+
+------------------------------------------------------------------------
+STEP 2: FULL MOBILE & TABLET RESPONSIVENESS
+------------------------------------------------------------------------
+We optimized the layout to be 100% responsive across all device sizes:
+
+1. HERO SECTION & SCROLL ARROW:
+   - Set the hero section to use dynamic viewport height (`min-height: 100vh` and 
+     `min-height: 100dvh`) on mobile to keep the presentation polished.
+   - Added a height-based media query to automatically hide the bouncing 
+     "scroll down" arrow on short screens (height <= 640px) so it never collides 
+     with the Call-To-Action buttons.
+
+2. NAV LOGO & LINKS:
+   - Restructured the HTML to group links inside a `.nav-links` container.
+   - On mobile/tablet, the navbar shifts to a vertical flex container where the 
+     logo stays centered at the top, and the links row scrolls horizontally 
+     underneath it with hidden scrollbars for a clean app-like feel.
+
+3. ARCHITECTURE DIAGRAMS:
+   - On screens <= 768px, the horizontal multi-level diagram stacks vertically 
+     so that the client layers, host daemons, and kernel namespaces read 
+     naturally in a single column without horizontal browser overflow.
+
+4. LIFECYCLE TIMELINE:
+   - Converted the horizontal container lifecycle process flow into a vertical 
+     timeline on mobile. Emojis and states align on the left and commands 
+     align on the right.
+
+5. CONTAINER GRIDS:
+   - Updated all CSS and inline grids (`.cmd-grid`, `.concepts-grid`, etc.) from 
+     rigid `minmax(320px, 1fr)` layouts to flexible wrapping systems using 
+     `minmax(min(100%, 320px), 1fr)`. This guarantees cards scale down perfectly 
+     on tiny viewports (e.g. 320px wide).
+
+------------------------------------------------------------------------
+STEP 3: LOCAL BUILD & DOCKER CONTEXT OPTIMIZATION
+------------------------------------------------------------------------
+1. GIT IGNORE:
+   Created a `.gitignore` to prevent committing build artifacts, development 
+   logs, IDE files (`.vscode/`, `.idea/`), and system files (`.DS_Store`).
+
+2. DOCKER IGNORE:
+   Created a `.dockerignore` file containing patterns to exclude local git files, 
+   documentation, and IDE directories from the Docker build context. This speeds 
+   up image builds and keeps image sizes minimal.
+
+3. DOCKERFILE:
+   Wrote a Dockerfile running on the lightweight Nginx Alpine base image. 
+   It copies our static single-page app into the default Nginx web root and 
+   serves it on port 80:
+   
+   FROM nginx:alpine
+   COPY index.html /usr/share/nginx/html/index.html
+   EXPOSE 80
+   CMD ["nginx", "-g", "daemon off;"]
+
+------------------------------------------------------------------------
+STEP 4: CI/CD PIPELINE SETUP (GITHUB ACTIONS)
+------------------------------------------------------------------------
+Created a workflow file (`.github/workflows/docker.yaml`) to automatically build 
+and publish the image to Docker Hub on every push to the `main` branch.
+
+The workflow performs these steps on a clean Ubuntu runner:
+1. Check out the latest commit.
+2. Authenticate to Docker Hub using secure secrets:
+   - `DOCKER_USERNAME` (Your username: ajaygangwar945)
+   - `DOCKER_PASSWORD` (Your Docker Hub Personal Access Token)
+3. Builds the Docker image.
+4. Pushes the image to your repository: `ajaygangwar945/docker-navigator:latest`.
+
+------------------------------------------------------------------------
+HOW TO RUN THE APPLICATION LOCALLY
+------------------------------------------------------------------------
+1. Running with Docker:
+   - Build: docker build -t docker-navigator .
+   - Run:   docker run -d -p 8080:80 --name navigator-app docker-navigator
+   - Open:  http://localhost:8080
+
+2. Running with GitHub Actions:
+   - Make your changes.
+   - Push to GitHub: `git push origin main`
+   - GitHub will run the workflow and automatically push your latest build 
+     directly to Docker Hub!
+========================================================================
